@@ -1,10 +1,9 @@
 
 using System;
-using System.Diagnostics;
-using System.Threading;
 
 public class AtividadeListagem : Atividade
 {
+    
     private string[] _perguntas =
     {
         "Quem são as pessoas que você aprecia?",
@@ -16,16 +15,20 @@ public class AtividadeListagem : Atividade
 
     private Random _aleatorio = new Random();
 
+    
     private int _quantidadeItens = 0;
 
+   
     public AtividadeListagem()
         : base(
             "Listagem",
-            "Esta atividade ajudará você a refletir sobre as coisas boas da sua vida,\nfazendo com que você liste o máximo de coisas que puder em uma determinada área.")
+            "Esta atividade ajudará você a refletir sobre as coisas boas da sua vida,\n" +
+            "fazendo com que você liste o máximo de coisas que puder em uma determinada área.")
     {
     }
 
-    protected override void ExecutarAtividade()
+   
+    protected override void PrepararAtividade()
     {
         
         int indicePergunta = _aleatorio.Next(_perguntas.Length);
@@ -34,51 +37,32 @@ public class AtividadeListagem : Atividade
 
         Console.WriteLine("\nPrepare-se para começar a listar!");
 
-        
-        Stopwatch cronometroPreparacao = Stopwatch.StartNew();
+      
+        ExibirContagemRegressiva(5, "Começando em");
 
-        int contagemAnterior = -1;
-
-        while (cronometroPreparacao.Elapsed.TotalSeconds < 5)
-        {
-            int segundosRestantes =
-                5 - (int)cronometroPreparacao.Elapsed.TotalSeconds;
-
-            if (segundosRestantes != contagemAnterior)
-            {
-                Console.Write($"\rComeçando em {segundosRestantes}... ");
-
-                contagemAnterior = segundosRestantes;
-            }
-
-            Thread.Sleep(100);
-        }
-
-        Console.WriteLine("\n\nComece a listar seus itens!");
+        Console.WriteLine("\nComece a listar seus itens!");
         Console.WriteLine("Pressione ENTER após cada item.\n");
+    }
 
-        
+    // Executa a atividade de listagem.
+    protected override void ExecutarAtividade()
+    {
         string itemAtual = "";
 
-        
         while (_cronometro.Elapsed.TotalSeconds < _duracao)
         {
+            
             if (Console.KeyAvailable)
             {
                 ConsoleKeyInfo tecla = Console.ReadKey(true);
 
+                // ENTER confirma o item digitado.
                 if (tecla.Key == ConsoleKey.Enter)
                 {
-                    if (!string.IsNullOrWhiteSpace(itemAtual))
-                    {
-                        _quantidadeItens++;
-
-                        Console.WriteLine(
-                            $"Item {_quantidadeItens}: {itemAtual}");
-
-                        itemAtual = "";
-                    }
+                    RegistrarItem(ref itemAtual);
                 }
+
+                
                 else if (tecla.Key == ConsoleKey.Backspace)
                 {
                     if (itemAtual.Length > 0)
@@ -89,6 +73,8 @@ public class AtividadeListagem : Atividade
                         Console.Write("\b \b");
                     }
                 }
+
+                
                 else if (!char.IsControl(tecla.KeyChar))
                 {
                     itemAtual += tecla.KeyChar;
@@ -98,13 +84,38 @@ public class AtividadeListagem : Atividade
             }
             else
             {
-                Thread.Sleep(50);
+                
+                System.Threading.Thread.Sleep(50);
             }
         }
 
-        Console.WriteLine("\n\nTempo encerrado!");
+        
+        if (!string.IsNullOrWhiteSpace(itemAtual))
+        {
+            RegistrarItem(ref itemAtual);
+        }
 
-        Console.WriteLine(
-            $"Você conseguiu listar {_quantidadeItens} itens.");
+        Console.WriteLine("\n\nTempo encerrado!");
+        Console.WriteLine($"Você conseguiu listar {_quantidadeItens} itens.");
+    }
+
+    // Registra um item e atualiza a quantidade.
+    private void RegistrarItem(ref string itemAtual)
+    {
+        if (!string.IsNullOrWhiteSpace(itemAtual))
+        {
+            _quantidadeItens++;
+
+            Console.WriteLine(
+                $"\nItem {_quantidadeItens}: {itemAtual}");
+
+            itemAtual = "";
+        }
+    }
+
+   
+    protected override string ObterResultadoAdicional()
+    {
+        return $"Quantidade de itens listados: {_quantidadeItens}";
     }
 }

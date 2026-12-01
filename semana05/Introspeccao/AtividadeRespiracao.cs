@@ -5,14 +5,16 @@ using System.Threading;
 
 public class AtividadeRespiracao : Atividade
 {
+    
     public AtividadeRespiracao()
         : base(
             "Respiração",
-            "Esta atividade vai ajudar você a relaxar e se concentrar na respiração.\nRespire lentamente, esvazie sua mente e foque na respiração.")
+            "Esta atividade vai ajudar você a relaxar e se concentrar na respiração.\n" +
+            "Respire lentamente, esvazie sua mente e foque na respiração.")
     {
     }
 
-   
+    
     protected override void ExecutarAtividade()
     {
         string[] fases = { "INSPIRE", "EXPIRE" };
@@ -28,6 +30,7 @@ public class AtividadeRespiracao : Atividade
             int segundosRestantes =
                 3 - (int)cronometroFase.Elapsed.TotalSeconds;
 
+            
             if (segundosRestantes <= 0)
             {
                 faseAtual = 1 - faseAtual;
@@ -39,6 +42,7 @@ public class AtividadeRespiracao : Atividade
                 continue;
             }
 
+           
             if (segundosRestantes != contagemAnterior)
             {
                 Console.Write(

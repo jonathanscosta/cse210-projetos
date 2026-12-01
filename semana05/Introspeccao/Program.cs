@@ -5,36 +5,35 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Programa de Introspecção");
+       
 
-        string mensagem =
-            "\nDigite 1 para Atividade de Respiração\n" +
-            "Digite 2 para Atividade de Reflexão\n" +
-            "Digite 3 para Atividade de Listagem\n" +
-            "Digite 4 para sair";
+        bool continuar = true;
 
-        while (true)
+        while (continuar)
         {
-            Console.WriteLine(mensagem);
+            Console.Clear();
 
-            Console.Write("\nEscolha uma das atividades: ");
+            Console.WriteLine("PROGRAMA DE INTROSPECÇÃO");
+            Console.WriteLine();
+            Console.WriteLine("1. Atividade de Respiração");
+            Console.WriteLine("2. Atividade de Reflexão");
+            Console.WriteLine("3. Atividade de Listagem");
+            Console.WriteLine("4. Sair");
+            Console.WriteLine();
 
-            if (!int.TryParse(Console.ReadLine(), out int numero))
+            Console.Write("Escolha uma opção: ");
+
+            if (!int.TryParse(Console.ReadLine(), out int opcao))
             {
-                Console.WriteLine("Digite uma opção válida.");
+                Console.WriteLine("\nDigite um número válido.");
+                Console.WriteLine("Pressione ENTER para continuar.");
+                Console.ReadLine();
                 continue;
             }
 
-            if (numero == 4)
-            {
-                Console.WriteLine("Programa encerrado.");
-                break;
-            }
-
-            
             Atividade atividade = null;
 
-            switch (numero)
+            switch (opcao)
             {
                 case 1:
                     atividade = new AtividadeRespiracao();
@@ -48,15 +47,26 @@ class Program
                     atividade = new AtividadeListagem();
                     break;
 
+                case 4:
+                    continuar = false;
+                    Console.WriteLine("\nObrigado por utilizar o programa!");
+                    break;
+
                 default:
-                    Console.WriteLine("Opção incorreta. Tente novamente.");
-                    continue;
+                    Console.WriteLine("\nOpção inválida. Tente novamente.");
+                    Console.WriteLine("Pressione ENTER para continuar.");
+                    Console.ReadLine();
+                    break;
             }
 
-            
-            atividade.Executar();
+            if (atividade != null)
+            {
+                Console.Clear();
+                atividade.Executar();
 
-            Console.WriteLine("\nVoltando ao menu...");
+                Console.WriteLine("\nPressione ENTER para voltar ao menu.");
+                Console.ReadLine();
+            }
         }
     }
 }
